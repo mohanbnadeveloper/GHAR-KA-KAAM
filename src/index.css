@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #FBF8F3;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F4EFE6;
+  --color-border-warm: #E6DDD0;
+  --color-ink: #1F1A14;
+  --color-ink-muted: #63594D;
+  --color-marigold: #C25E00;
+  --color-marigold-hover: #A44E00;
+  --color-marigold-soft: #FEF3E2;
+  --color-forest: #1B6B46;
+  --color-forest-soft: #E8F5EE;
+  --color-ochre: #B45309;
+  --color-ochre-soft: #FEF7E0;
+  --color-crimson: #B91C1C;
+  --color-crimson-soft: #FDECEC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-marigold);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes splashProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-splash-progress {
+  transform-origin: left center;
+  animation: splashProgress 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-splash-progress {
+    animation-duration: 0.2s;
+  }
+}
+
+/* Print-ready bilingual monthly report styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

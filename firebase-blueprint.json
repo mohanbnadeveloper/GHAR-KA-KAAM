@@ -1,0 +1,771 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile linking an authenticated Google account to a 6-digit household Family Code.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "familyCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6,
+          "pattern": "^$|^[0-9]{6}$"
+        },
+        "preferredLang": {
+          "type": "string",
+          "enum": ["hi", "en"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "familyCode", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "Household": {
+      "title": "Household",
+      "description": "Shared family household keyed by a unique 6-digit numeric Family Code.",
+      "type": "object",
+      "properties": {
+        "familyCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[0-9]{6}$"
+        },
+        "houseName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quickStartDismissed": {
+          "type": "boolean"
+        },
+        "lpgCurrentInstalledDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "lpgHistory": {
+          "type": "array",
+          "description": "Bounded history of past LPG cylinder durations (max 30 entries)."
+        },
+        "roLastServiceDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "acLastServiceDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "familyCode",
+        "houseName",
+        "createdByUid",
+        "quickStartDismissed",
+        "lpgCurrentInstalledDate",
+        "lpgHistory",
+        "roLastServiceDate",
+        "acLastServiceDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HouseholdMember": {
+      "title": "HouseholdMember",
+      "description": "Active member of a household (no private PII; display name only).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["creator", "member"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "joinedAt"]
+    },
+    "InventoryItemOverride": {
+      "title": "InventoryItemOverride",
+      "description": "Synced status, purchase history, or custom item definition for household inventory.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "low", "out_of_stock"]
+        },
+        "isCustom": {
+          "type": "boolean"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "nameHi": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "emoji": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "searchKeywords": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "lastBoughtDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "lastBoughtQty": {
+          "type": "number"
+        },
+        "lastBoughtUnit": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "lastBoughtPrice": {
+          "type": "number"
+        },
+        "purchaseHistory": {
+          "type": "array",
+          "description": "Bounded recent purchase log (max 50 entries)."
+        },
+        "lastUpdatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lastUpdatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "image": {
+          "type": "null"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "isCustom",
+        "nameEn",
+        "nameHi",
+        "category",
+        "emoji",
+        "searchKeywords",
+        "lastBoughtDate",
+        "lastBoughtQty",
+        "lastBoughtUnit",
+        "lastBoughtPrice",
+        "purchaseHistory",
+        "lastUpdatedBy",
+        "lastUpdatedByUid",
+        "image",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Household grocery, milk, or general expense entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["grocery", "milk", "other"]
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "qty": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "amount": {
+          "type": "number"
+        },
+        "loggedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "loggedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "monthKey",
+        "date",
+        "category",
+        "itemId",
+        "title",
+        "qty",
+        "unit",
+        "amount",
+        "loggedByName",
+        "loggedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Monthly calendar tracker for daily milk or other recurring household deliveries.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "baseKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "nameHi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "defaultQty": {
+          "type": "number"
+        },
+        "ratePerUnit": {
+          "type": "number"
+        },
+        "dailyEntries": {
+          "type": "object"
+        },
+        "isPaid": {
+          "type": "boolean"
+        },
+        "paidDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "loggedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "loggedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "baseKey",
+        "monthKey",
+        "nameEn",
+        "nameHi",
+        "unit",
+        "defaultQty",
+        "ratePerUnit",
+        "dailyEntries",
+        "isPaid",
+        "paidDate",
+        "loggedByName",
+        "loggedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "Monthly household utility bill such as electricity, water, Wi-Fi, gas, or custom.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "billType": {
+          "type": "string",
+          "enum": ["electricity", "water", "wifi", "gas", "custom"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "amount": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid", "pending"]
+        },
+        "paidDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "loggedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "loggedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "monthKey",
+        "billType",
+        "name",
+        "amount",
+        "dueDate",
+        "status",
+        "paidDate",
+        "notes",
+        "loggedByName",
+        "loggedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Tenant": {
+      "title": "Tenant",
+      "description": "Rental tenant managed by the household landlord.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "roomNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "monthlyRent": {
+          "type": "number"
+        },
+        "dueDay": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "payments": {
+          "type": "array",
+          "description": "Bounded payment history (max 60 months)."
+        },
+        "loggedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "loggedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "roomNumber",
+        "monthlyRent",
+        "dueDay",
+        "notes",
+        "payments",
+        "loggedByName",
+        "loggedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Debt": {
+      "title": "Debt",
+      "description": "Borrowed money record with optional monthly or yearly interest and partial payments.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lenderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "principalAmount": {
+          "type": "number"
+        },
+        "dateTaken": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "hasInterest": {
+          "type": "boolean"
+        },
+        "interestType": {
+          "type": "string",
+          "enum": ["monthly", "yearly"]
+        },
+        "interestRate": {
+          "type": "number"
+        },
+        "partialPayments": {
+          "type": "array",
+          "description": "Bounded partial repayments (max 60 entries)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "settled"]
+        },
+        "loggedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "loggedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "lenderName",
+        "principalAmount",
+        "dateTaken",
+        "notes",
+        "hasInterest",
+        "interestType",
+        "interestRate",
+        "partialPayments",
+        "status",
+        "loggedByName",
+        "loggedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyArchive": {
+      "title": "MonthlyArchive",
+      "description": "Locked monthly snapshot containing all 6 summary sections.",
+      "type": "object",
+      "properties": {
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "labelEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "labelHi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "isLocked": {
+          "type": "boolean"
+        },
+        "moneySettled": {
+          "type": "object"
+        },
+        "milkSummary": {
+          "type": "object"
+        },
+        "groceriesSummary": {
+          "type": "object"
+        },
+        "electricityBill": {
+          "type": "object"
+        },
+        "waterBill": {
+          "type": "object"
+        },
+        "rentAndOtherBills": {
+          "type": "array",
+          "description": "Dynamic list of rent and other category summaries (max 50 entries)."
+        },
+        "archivedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "archivedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "monthKey",
+        "labelEn",
+        "labelHi",
+        "isLocked",
+        "moneySettled",
+        "milkSummary",
+        "groceriesSummary",
+        "electricityBill",
+        "waterBill",
+        "rentAndOtherBills",
+        "archivedByName",
+        "archivedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile storing linked 6-digit familyCode and language preference."
+    },
+    "/households/{familyCode}": {
+      "schema": { "$ref": "#/entities/Household" },
+      "description": "Shared family household root document keyed by 6-digit Family Code."
+    },
+    "/households/{familyCode}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/HouseholdMember" },
+      "description": "Active family members with access to this household."
+    },
+    "/households/{familyCode}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItemOverride" },
+      "description": "Sparse synced overrides and custom items for the 300-item household catalog."
+    },
+    "/households/{familyCode}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Monthly grocery, milk, and other household expenses."
+    },
+    "/households/{familyCode}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Daily milk and recurring subscription calendars."
+    },
+    "/households/{familyCode}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "Monthly utility bills (electricity, water, Wi-Fi, gas, custom)."
+    },
+    "/households/{familyCode}/tenants/{tenantId}": {
+      "schema": { "$ref": "#/entities/Tenant" },
+      "description": "Landlord tenant registry and monthly rent receipts."
+    },
+    "/households/{familyCode}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/Debt" },
+      "description": "Household borrowed money ledger with optional interest calculation."
+    },
+    "/households/{familyCode}/archives/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthlyArchive" },
+      "description": "Locked monthly historical records across all 6 summary sections."
+    }
+  }
+}

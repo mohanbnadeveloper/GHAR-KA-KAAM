@@ -1,0 +1,6 @@
+{
+  "name": "Apna Ghar (अपना घर)",
+  "description": "A parent-friendly bilingual Hindi & English Indian household management app with real-time Firebase family sync, 300-item kitchen inventory, sabzi & milk calculators, bills, rental income, debt tracker, and password-locked monthly archives.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
